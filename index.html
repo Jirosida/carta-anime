@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Anime</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url('fondo-inicial.jpg') no-repeat center center/cover; /* Fondo A */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      padding: 24px;
+      color: #111;
+    }
+
+    /* Botón inicial (icono carta) */
+    #openBtn {
+      font-size: 60px;
+      cursor: pointer;
+      background: white;
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+    #openBtn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Fondo de la carta */
+    .letter-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: url('fondo-carta.jpg') no-repeat center center/cover; /* Fondo B */
+    }
+
+    /* Filtro oscuro encima del fondo */
+    .letter-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+    }
+
+    /* Caja de la carta */
+    .letter-modal {
+      position: relative;
+      width: 95%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.9); /* fondo blanco semitransparente */
+      border-radius: 14px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      padding: 28px;
+      z-index: 2;
+      animation: openLetter 0.6s ease forwards;
+    }
+
+    /* Botón cerrar */
+    #closeBtn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #333;
+    }
+
+    /* Animación apertura carta */
+    @keyframes openLetter {
+      from {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botón icono carta -->
+  <div id="openBtn">✉️</div>
+
+  <!-- Contenedor de la carta -->
+  <div class="letter-container" id="letterContainer">
+    <div class="letter-modal">
+      <button id="closeBtn">✖</button>
+      <h2>Querida Jivanai</h2>
+      <p>
+       Quería dejarte este pequeño recuerdo, gracias por tu compañía y tu amistad que significó mucho en todo este tiempo que he venido conociéndote. Me llevo buenos recuerdos y espero que sigamos en contacto si así tu lo deseas, en caso contrario sabes que mi chat esta disponible para ti en cualquier momento, te sientas mal o bien ahí estaré. Como te dije la primera vez que nos conocimos, hoy en día es muy difícil encontrar personas de buen corazón, amables, humildes, carismáticas y mas con los mismos deseos o pasión por ver anime y disfrutar de cada capitulo o películas como lo haces tu, eres una chica increíble y una mujer como ninguna, nunca había disfrutado tanto de ver una película como fue la ultima vez que fuimos al cine, las pequeñas conversaciones ya sea en persona o por wssp me crearon momentos y recuerdos que me llevare dentro como siempre te fastidio con tus frases icónicas, tu forma de sonreír y tu manera de ver las cosas me han enseñado que tengo que salir adelante y no dejarme caer con los 
+	problemas o cosas que intenten afectarme. Una vez mas muchas gracias por todo ello, desearte siempre lo mejor, que puedas encontrar un trabajo que te ayude a seguir siendo el soporte para tu familia y tu pequeño Sebastián, nunca te rindas y pues nada, muchas muchas gracias por tu linda y gran amistad. Gracias por haberme brindado de tu tiempo y mas aún la vez que me escuchaste y me dejaste abrirme de una manera tan emotiva que desfogar o descargar algunas cosas que me venían sucediendo me ayudaron también a sentirme mucho mejor. Cuídate mucho y ya nos estaremos viendo en una próxima ocasión. 
+      </p>
+      <p>
+        Gracias por tu amistad sincera, tu apoyo y por compartir tantos momentos especiales.  
+        Siempre tendrás en mí un amigo en Chiclayo.  
+      </p>
+      <p style="text-align:right;">Con mucho cariño,<br>Julián Arnao Alías Jirosida ✨</p>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const letterContainer = document.getElementById("letterContainer");
+
+    openBtn.addEventListener("click", () => {
+      letterContainer.style.display = "flex";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      letterContainer.style.display = "none";
+    });
+  </script>
+</body>
+</html>
